@@ -54,7 +54,9 @@ if (-not $ComputerName) {
 
 # ── Prepare output root ───────────────────────────────────────────────────────
 $stamp      = Get-Date -Format 'yyyyMMdd_HHmmss'
-$runFolder  = Join-Path (Resolve-Path $OutputPath -ErrorAction SilentlyContinue ?? $OutputPath) $stamp
+$resolvedOutput = Resolve-Path $OutputPath -ErrorAction SilentlyContinue
+if (-not $resolvedOutput) { $resolvedOutput = $OutputPath }
+$runFolder  = Join-Path $resolvedOutput $stamp
 New-Item -ItemType Directory -Path $runFolder -Force | Out-Null
 
 $logNames = 'System', 'Application'
