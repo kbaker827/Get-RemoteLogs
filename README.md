@@ -1,5 +1,7 @@
 # Get-RemoteLogs
 
+[![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/goofoo)
+
 A PowerShell script that remotely pulls **System** and **Application** Windows Event Logs from one or more machines over WinRM, saving both a native `.evtx` file and a `.csv` summary for each log per host.
 
 ---
